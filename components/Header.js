@@ -1,11 +1,23 @@
+import { useRouter } from 'next/router';
 import Link from 'next/link';
 import styles from './Header.module.css';
 
+const navItems = [
+  { href: '/', label: 'Home' },
+  { href: '/service', label: 'Service' },
+  { href: '/about', label: 'About' },
+  { href: '/gallery', label: 'Gallery' },
+  { href: '/contact', label: 'Contact' },
+];
+
 export default function Header() {
+  const router = useRouter();
+  const currentPath = router.pathname;
+
   return (
     <header className={styles.header}>
       <div className={styles.container}>
-        <div className={styles.logo}>
+        <Link href="/" className={styles.logo}>
           <div className={styles.logoCircle}>
             <img src="/images/logo.png" alt="JD Security Logo" className={styles.logoImage} />
           </div>
@@ -13,24 +25,22 @@ export default function Header() {
             <div className={styles.logoName}>JD Security</div>
             <div className={styles.logoTagline}>Trust in Security</div>
           </div>
-        </div>
-        
-        <nav className={styles.nav}>
-          <Link href="/" className={styles.navLink}>
-            Home
-          </Link>
-          <Link href="/service" className={styles.navLink}>
-            Service
-          </Link>
-          <Link href="/about" className={styles.navLink}>
-            About
-          </Link>
-          <Link href="/gallery" className={styles.navLink}>
-            Gallery
-          </Link>
-          <Link href="/contact" className={styles.navLink}>
-            Contact
-          </Link>
+        </Link>
+
+        <nav className={styles.nav} aria-label="Primary navigation">
+          {navItems.map(({ href, label }) => {
+            const isActive = href === '/' ? currentPath === '/' : currentPath.startsWith(href);
+
+            return (
+              <Link
+                href={href}
+                key={href}
+                className={`${styles.navLink} ${isActive ? styles.active : ''}`}
+              >
+                {label}
+              </Link>
+            );
+          })}
         </nav>
       </div>
     </header>

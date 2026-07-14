@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Layout from '../components/Layout';
 import ImageSlider from '../components/ImageSlider';
 import styles from '../styles/Home.module.css';
@@ -5,35 +6,61 @@ import styles from '../styles/Home.module.css';
 export default function Home() {
   return (
     <Layout>
-      <div className={styles.hero}>
-        <div className={styles.heroOverlay}>
-          <h1>Professional Security Services</h1>
-          <p>Trusted security solutions for events, businesses, and personal protection — available 24/7</p>
-          <a href="/contact"><button className={styles.cta}>Get A Free Quote</button></a>
+      <section className={styles.hero}>
+        <div className={styles.heroContent}>
+          <div className={styles.heroText}>
+            <p className={styles.eyebrow}>Professional Protection Agency</p>
+            <h1>Professional Security Services</h1>
+            <p className={styles.heroDescription}>
+              Trusted security solutions for events, businesses, and personal protection — available 24/7.
+            </p>
+            <Link href="/contact" className={styles.cta}>
+              Get A Free Quote
+            </Link>
+          </div>
+
+          <div className={styles.heroVisual}>
+            <img src="/images/Media%20(8).jpg" alt="Security team protecting a property" />
+            <div className={styles.heroBadge}>24/7 Rapid Response</div>
+          </div>
+        </div>
+      </section>
+
+      <div className={styles.trustedSection}>
+        <p className={styles.trustedLabel}>Trusted by leading businesses</p>
+        <div className={styles.trustedLogos}>
+          <span>SecureMart</span>
+          <span>BluePeak</span>
+          <span>Northstone</span>
+          <span>CityShield</span>
         </div>
       </div>
 
       <div className={styles.container}>
-        {/* Image Slider Section */}
         <ImageSlider />
 
-        <div className={styles.features}>
+        <section className={styles.features}>
           <div className={styles.feature}>
             <div className={styles.featureIcon}>🛡️</div>
-            <h3>Trained Security Guards</h3>
-            <p>Highly trained and licensed security personnel providing professional protection for your premises and events</p>
+            <h3>Event Security</h3>
+            <p>Professional crowd management and guarded access for events, weddings, and public gatherings.</p>
           </div>
           <div className={styles.feature}>
-            <div className={styles.featureIcon}>⏰</div>
-            <h3>24/7 Availability</h3>
-            <p>Round-the-clock security coverage with rapid response teams ready to handle any situation at any time</p>
+            <div className={styles.featureIcon}>🏢</div>
+            <h3>Corporate Patrol</h3>
+            <p>On-site surveillance and mobile patrols to keep your workplace and properties secure.</p>
           </div>
           <div className={styles.feature}>
-            <div className={styles.featureIcon}>✅</div>
-            <h3>Trusted & Reliable</h3>
-            <p>Years of proven experience delivering dependable security services to corporate clients and private events</p>
+            <div className={styles.featureIcon}>👮</div>
+            <h3>VIP Protection</h3>
+            <p>Discreet and reliable personal protection for executives, celebrities, and important guests.</p>
           </div>
-        </div>
+          <div className={styles.feature}>
+            <div className={styles.featureIcon}>🚨</div>
+            <h3>Emergency Support</h3>
+            <p>Rapid response teams ready to act immediately whenever safety concerns arise.</p>
+          </div>
+        </section>
       </div>
     </Layout>
   );

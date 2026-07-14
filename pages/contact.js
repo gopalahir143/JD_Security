@@ -78,7 +78,7 @@ export default function Contact() {
           </div>
 
           <form onSubmit={handleSubmit} className={styles.contactForm}>
-            {submitted && <div className={styles.success}>Thank you! We'll contact you soon.</div>}
+            {submitted && <div className={styles.success}>Thank you! We&apos;ll contact you soon.</div>}
             
             <div className={styles.formGroup}>
               <label htmlFor="name">Name *</label>

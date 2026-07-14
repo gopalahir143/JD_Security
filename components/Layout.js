@@ -8,6 +8,15 @@ export default function Layout({ children }) {
       <main>
         {children}
       </main>
+      <a
+        href="https://wa.me/919876543210"
+        target="_blank"
+        rel="noreferrer"
+        className="whatsappFloat"
+        aria-label="Chat on WhatsApp"
+      >
+        <span>💬</span>
+      </a>
       <Footer />
     </>
   );
