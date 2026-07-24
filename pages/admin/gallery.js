@@ -14,6 +14,7 @@ export default function AdminGallery() {
     category: '',
     image: null,
     imagePreview: '',
+    imageFileName: '',
     existingImage: null
   });
   const [editingId, setEditingId] = useState(null);
@@ -49,19 +50,20 @@ export default function AdminGallery() {
 
   const handleChange = (e) => {
     const { name, value, type, files } = e.target;
-    
-    if (type === 'file' && files) {
+
+    if (type === 'file' && files && files[0]) {
       const file = files[0];
       const reader = new FileReader();
-      
+
       reader.onloadend = () => {
         setFormData(prev => ({
           ...prev,
           image: reader.result,
-          imagePreview: reader.result
+          imagePreview: reader.result,
+          imageFileName: file.name
         }));
       };
-      
+
       reader.readAsDataURL(file);
     } else {
       setFormData(prev => ({
@@ -89,12 +91,24 @@ export default function AdminGallery() {
       const endpoint = editingId ? `/api/admin/gallery?id=${editingId}` : '/api/admin/gallery';
       const method = editingId ? 'PUT' : 'POST';
       
+      if (!formData.title.trim() || !formData.description.trim()) {
+        setMessage('Title and description are required');
+        setMessageType('error');
+        return;
+      }
+
+      if (!formData.image && !editingId && !formData.existingImage) {
+        setMessage('Please choose an image file');
+        setMessageType('error');
+        return;
+      }
+
       const submitData = {
-        title: formData.title,
-        description: formData.description,
-        category: formData.category,
+        title: formData.title.trim(),
+        description: formData.description.trim(),
+        category: formData.category.trim(),
         image: formData.image,
-        imageFileName: formData.image ? 'gallery_image.jpg' : null,
+        imageFileName: formData.imageFileName || (formData.image ? 'gallery_image.jpg' : null),
         existingImage: formData.existingImage
       };
 
@@ -116,6 +130,7 @@ export default function AdminGallery() {
           category: '',
           image: null,
           imagePreview: '',
+          imageFileName: '',
           existingImage: null
         });
         setEditingId(null);
@@ -140,6 +155,7 @@ export default function AdminGallery() {
       category: item.category || '',
       image: null,
       imagePreview: item.image ? item.image : '',
+      imageFileName: item.image ? item.image.split('/').pop() : '',
       existingImage: item.image || null
     });
     setEditingId(item.id);
@@ -179,6 +195,7 @@ export default function AdminGallery() {
       category: '',
       image: null,
       imagePreview: '',
+      imageFileName: '',
       existingImage: null
     });
     setEditingId(null);

@@ -33,19 +33,20 @@ export default async function handler(req, res) {
 
       // Handle image upload if provided
       if (image && imageFileName) {
-        // Convert base64 to buffer
-        const base64Data = image.replace(/^data:image\/\w+;base64,/, '');
+        const cleanImageName = (imageFileName || 'gallery_image.jpg').split(/[/\\]/).pop();
+        const hasDataPrefix = image.startsWith('data:image/');
+        const base64Data = hasDataPrefix ? image.replace(/^data:image\/\w+;base64,/, '') : image;
         const buffer = Buffer.from(base64Data, 'base64');
-        
-        // Generate filename
-        const timestamp = Date.now();
-        const fileExt = imageFileName.split('.').pop();
-        const fileName = `gallery_${timestamp}.${fileExt}`;
-        const filePath = path.join(uploadDir, fileName);
 
-        // Save file
-        fs.writeFileSync(filePath, buffer);
-        imagePath = `/images/gallery/${fileName}`;
+        if (buffer.length > 0) {
+          const timestamp = Date.now();
+          const fileExt = cleanImageName.includes('.') ? cleanImageName.split('.').pop() : 'jpg';
+          const fileName = `gallery_${timestamp}.${fileExt}`;
+          const filePath = path.join(uploadDir, fileName);
+
+          fs.writeFileSync(filePath, buffer);
+          imagePath = `/images/gallery/${fileName}`;
+        }
       }
 
       const connection = await getConnection();
