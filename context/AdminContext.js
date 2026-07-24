@@ -10,31 +10,76 @@ export function AdminProvider({ children }) {
   const router = useRouter();
 
   useEffect(() => {
-    // Check if admin is logged in (check localStorage or session)
-    const adminData = localStorage.getItem('admin');
-    if (adminData) {
+    const checkSession = async () => {
       try {
-        setAdmin(JSON.parse(adminData));
+        const res = await fetch('/api/admin/session', {
+          method: 'GET',
+          credentials: 'include'
+        });
+
+        if (!res.ok) {
+          setAdmin(null);
+          return;
+        }
+
+        const data = await res.json();
+        if (data.loggedIn) {
+          setAdmin({
+            id: data.id,
+            username: data.username,
+            loggedIn: true
+          });
+        } else {
+          setAdmin(null);
+        }
       } catch (error) {
-        localStorage.removeItem('admin');
+        setAdmin(null);
+      } finally {
+        setLoading(false);
       }
-    }
-    setLoading(false);
+    };
+
+    checkSession();
   }, []);
 
-  const login = (username, password) => {
-    // Simple admin authentication (for production, use proper authentication)
-    if (username === 'admin' && password === 'Admin@123') {
-      const adminData = { username, loggedIn: true, loginTime: new Date() };
-      localStorage.setItem('admin', JSON.stringify(adminData));
+  const login = async (username, password) => {
+    try {
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ username, password })
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        return { success: false, error: data.error || 'Invalid credentials' };
+      }
+
+      const adminData = {
+        id: data.id,
+        username: data.username,
+        loggedIn: true
+      };
+
       setAdmin(adminData);
-      return { success: true };
+      return { success: true, admin: adminData };
+    } catch (error) {
+      return { success: false, error: 'Failed to login' };
     }
-    return { success: false, error: 'Invalid credentials' };
   };
 
-  const logout = () => {
-    localStorage.removeItem('admin');
+  const logout = async () => {
+    try {
+      await fetch('/api/admin/logout', {
+        method: 'POST',
+        credentials: 'include'
+      });
+    } catch (error) {
+      // Ignore logout errors and continue to clear local state
+    }
+
     setAdmin(null);
     router.push('/admin/login');
   };

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useAdmin } from '../../context/AdminContext';
 import { useRouter } from 'next/router';
 import styles from '../../styles/AdminLogin.module.css';
@@ -8,8 +8,14 @@ export default function AdminLogin() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const { login } = useAdmin();
+  const { login, isLoggedIn, loading: authLoading } = useAdmin();
   const router = useRouter();
+
+  useEffect(() => {
+    if (!authLoading && isLoggedIn) {
+      router.replace('/admin/dashboard');
+    }
+  }, [authLoading, isLoggedIn, router]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -17,7 +23,7 @@ export default function AdminLogin() {
     setLoading(true);
 
     try {
-      const result = login(username, password);
+      const result = await login(username, password);
       if (result.success) {
         router.push('/admin/dashboard');
       } else {
@@ -29,6 +35,14 @@ export default function AdminLogin() {
       setLoading(false);
     }
   };
+
+  if (authLoading) {
+    return <div className={styles.container}><div className={styles.loginBox}>Checking session...</div></div>;
+  }
+
+  if (isLoggedIn) {
+    return null;
+  }
 
   return (
     <div className={styles.container}>
@@ -69,12 +83,6 @@ export default function AdminLogin() {
             {loading ? 'Logging in...' : 'Login'}
           </button>
         </form>
-
-        <div className={styles.info}>
-          <p><strong>Demo Credentials:</strong></p>
-          <p>Username: <code>admin</code></p>
-          <p>Password: <code>Admin@123</code></p>
-        </div>
       </div>
     </div>
   );

@@ -97,6 +97,20 @@ CREATE TABLE IF NOT EXISTS slider_images (
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
+-- Admin Login Table
+CREATE TABLE IF NOT EXISTS admin_users (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  username VARCHAR(50) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO admin_users (username, password)
+SELECT 'admin', 'Admin@123'
+WHERE NOT EXISTS (
+  SELECT 1 FROM admin_users WHERE username = 'admin'
+);
+
 -- Insert Default Services
 INSERT INTO services (title, icon, description, detailed_description, price) VALUES
 ('Cybersecurity Solutions', '🔐', 'Advanced protection against digital threats and cyber attacks with cutting-edge security technology', 'Comprehensive cybersecurity solutions including threat detection, malware analysis, and vulnerability management for enterprise clients.', 5000),
