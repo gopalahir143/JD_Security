@@ -24,7 +24,7 @@ export default function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
@@ -54,32 +54,32 @@ export default function Contact() {
           <div className={styles.contactInfo}>
             <div className={styles.infoItem}>
               <h3>📞 Business Phone</h3>
-              <p>+1 (555) 123-4567</p>
-              <p className={styles.smallText}>Mon-Fri 9AM - 6PM EST</p>
+              <p>+91 9999049377 / +91 7777898797</p>
+              <p className={styles.smallText}>Available for client consultation</p>
             </div>
             <div className={styles.infoItem}>
               <h3>🚨 Security Emergency</h3>
-              <p>+1 (555) 999-8888</p>
-              <p className={styles.smallText}>24/7 Incident Response</p>
+              <p>+91 9999049377</p>
+              <p className={styles.smallText}>24/7 Rapid Response Support</p>
             </div>
             <div className={styles.infoItem}>
               <h3>📧 Email</h3>
-              <p>security@securitypro.com</p>
-              <p className={styles.smallText}>support@securitypro.com</p>
+              <p>nayanahir2791@gmail.com</p>
+              <p className={styles.smallText}>For business queries and support</p>
             </div>
             <div className={styles.infoItem}>
               <h3>📍 Headquarters</h3>
-              <p>123 Security Lane<br/>Tech City, TC 12345<br/>United States</p>
+              <p>Shop No 01, First Floor, Agrwal Mall,<br/>Gota, Ahmedabad</p>
             </div>
             <div className={styles.infoItem}>
               <h3>🕐 Business Hours</h3>
-              <p>Monday - Friday: 9AM - 6PM EST<br/>Saturday: By Appointment<br/>Sunday: Closed</p>
+              <p>Monday - Saturday: 9AM - 7PM<br/>Sunday: By Appointment</p>
             </div>
           </div>
 
           <form onSubmit={handleSubmit} className={styles.contactForm}>
             {submitted && <div className={styles.success}>Thank you! We&apos;ll contact you soon.</div>}
-            
+
             <div className={styles.formGroup}>
               <label htmlFor="name">Name *</label>
               <input
@@ -134,7 +134,7 @@ export default function Contact() {
                 name="subject"
                 value={formData.subject}
                 onChange={handleChange}
-                placeholder="e.g., Security Audit, Incident Response, Compliance"
+                placeholder="e.g., Event Security, Corporate Patrol, VIP Safety"
                 required
               />
             </div>

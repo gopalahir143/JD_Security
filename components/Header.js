@@ -22,7 +22,7 @@ export default function Header() {
             <img src="/images/logo.png" alt="JD Security Logo" className={styles.logoImage} />
           </div>
           <div className={styles.logoText}>
-            <div className={styles.logoName}>JD Security</div>
+            <div className={styles.logoName}>JD Security Private Limited</div>
             <div className={styles.logoTagline}>Trust in Security</div>
           </div>
         </Link>

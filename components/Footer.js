@@ -25,15 +25,15 @@ export default function Footer() {
 
           <div className={styles.section}>
             <h4>Contact Information</h4>
-            <p>Email: info@jdsecurity.com</p>
-            <p>Phone: +91 98765 43210</p>
-            <p>Emergency: +91 90000 11111</p>
-            <p>Address: JD Security Services, India</p>
+            <p>Email: nayanahir2791@gmail.com</p>
+            <p>Phone: +91 9999049377 / +91 7777898797</p>
+            <p>Emergency: +91 9999049377</p>
+            <p>Address: Shop No 01, First Floor, Agrwal Mall, Gota, Ahmedabad</p>
           </div>
 
           <div className={styles.section}>
             <h4>Our Services</h4>
-            <p>Event Security &bull; Corporate Security &bull; VIP Protection &bull; Bouncer Services &bull; Night Patrol</p>
+            <p>Event Security &bull; Corporate Security &bull; VIP Protection &bull; Residential Security &bull; 24/7 Surveillance</p>
           </div>
         </div>
 

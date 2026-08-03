@@ -1,10 +1,33 @@
 import { useEffect, useState } from 'react';
-import Image from 'next/image';
 import Layout from '../components/Layout';
 import styles from '../styles/Page.module.css';
 
+const fallbackGallery = [
+  {
+    id: 1,
+    title: 'Premium Event Security',
+    description: 'Professional staff deployed for event access control and crowd movement.',
+    category: 'Event Security',
+    image: '/images/Media (8).jpg'
+  },
+  {
+    id: 2,
+    title: 'Corporate Premises Guarding',
+    description: 'Visible and disciplined guard coverage for commercial properties.',
+    category: 'Corporate Security',
+    image: '/images/Media (6).jpg'
+  },
+  {
+    id: 3,
+    title: 'Residential Monitoring',
+    description: 'Security presence focused on calm, controlled residential protection.',
+    category: 'Residential Security',
+    image: '/images/Media (7).jpg'
+  }
+];
+
 export default function Gallery() {
-  const [images, setImages] = useState([]);
+  const [images, setImages] = useState(fallbackGallery);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
   const [modalImage, setModalImage] = useState(null);
@@ -13,10 +36,16 @@ export default function Gallery() {
     const fetchImages = async () => {
       try {
         const res = await fetch('/api/gallery');
+        if (!res.ok) {
+          throw new Error('Failed to fetch gallery');
+        }
         const data = await res.json();
-        setImages(data.images || []);
+        if (Array.isArray(data.images) && data.images.length > 0) {
+          setImages(data.images);
+        }
       } catch (error) {
         console.error('Failed to fetch gallery images:', error);
+        setImages(fallbackGallery);
       } finally {
         setLoading(false);
       }
@@ -33,8 +62,6 @@ export default function Gallery() {
 
         {loading ? (
           <p>Loading gallery...</p>
-        ) : images.length === 0 ? (
-          <p>No gallery images available at the moment.</p>
         ) : (
           <div className={styles.gallery}>
             {images.map((item) => (
